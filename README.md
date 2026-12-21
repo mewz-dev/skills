@@ -10,7 +10,7 @@ Design, audit, configure, troubleshoot, and automate **Attribute Stock for WooCo
 
 ## Installation
 
-Install with the [Agent Skills CLI](https://skills.sh/) (supports Claude Code, Cursor, Codex, OpenCode, Windsurf, Antigravity, and more):
+Install with the [Agent Skills CLI](https://skills.sh/) (supports Antigravity/Gemini, Codex/ChatGPT, Claude Code/Desktop, Grok Build, Hermes, and more):
 
 ```bash
 npx skills add mewz-dev/skills

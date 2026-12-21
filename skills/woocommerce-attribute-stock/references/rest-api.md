@@ -284,5 +284,5 @@ Each webhook delivers the full `/wc/v3/attribute-stock/{id}` JSON payload. In ad
 ## Related developer docs
 
 - [Hooks Reference](https://mewz.dev/docs/developers/hooks) — Browse curated PHP actions and filters for REST API customization, stock lifecycle events, matching, multipliers, and Multisite.
-- [AI Agent Skill](https://mewz.dev/docs/developers/agent-skill) — Install the official woocommerce-attribute-stock agent skill for Claude Code, Cursor, Codex, and ChatGPT.
+- [AI Agent Skill](https://mewz.dev/docs/developers/agent-skill) — Install the official woocommerce-attribute-stock agent skill for Antigravity/Gemini, Codex/ChatGPT, Claude Code/Desktop, Grok Build, Hermes, and more.
 - [Stock History & Analytics](https://mewz.dev/docs/workflows/stock-history-analytics) — Learn about tracked event sources, Analytics charts, retention settings, and CSV history exports.
