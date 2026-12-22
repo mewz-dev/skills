@@ -59,9 +59,9 @@ Whenever connecting to or mutating a live WooCommerce store:
 
 1. **Read before write:** Always fetch existing products, global attributes/terms, and `/wp-json/wc/v3/attribute-stock` items first before designing or modifying anything.
 2. **Confirm before mutating:** Present a concise plan listing exact stock items to create/update, match rules, multipliers, components, affected products, and any WooCommerce product stock changes needed — and wait for explicit user approval before running `POST`, `PUT`, `DELETE`, or `batch`.
-3. **Never hard-delete unprompted:** Do not pass `?force=true` on `DELETE`. Prefer disabling (`"enabled": false`) or standard trash so changes are reversible.
+3. **Keep deletions reversible:** Prefer disabling (`"enabled": false`) or moving items to Trash so every change can be undone.
 4. **Prevent accidental catalog outages:** Never create an enabled `quantity: 0` stock item with an unfiltered broad rule (e.g. attribute with empty terms `[]`) unless explicitly intended.
-5. **Protect credentials:** Never hardcode WooCommerce Consumer Keys/Secrets (`ck_...` / `cs_...`) into committed files. Use environment variables (`WC_URL`, `WC_KEY`, `WC_SECRET`) or temporary session values. Recommend testing big restructures on staging or taking a CSV export backup first.
+5. **Protect credentials:** Never hardcode WooCommerce Consumer Keys/Secrets (`ck_...` / `cs_...`) into files or ask the user to paste raw secrets into chat. Reference credentials strictly via environment variables (`$WC_URL`, `$WC_KEY`, `$WC_SECRET`), or use the CSV workflow when API credentials are not configured. Recommend testing big restructures on staging or taking a CSV export backup first.
 
 ## 4. Setup Decision Tree
 
@@ -97,7 +97,7 @@ When the user prefers spreadsheet import or doesn't want to grant REST API keys:
 - Use `add_quantity` for relative restock adjustments (e.g. `+25`).
 
 ### C. WordPress / WP-CLI / PHP Customization
-- For direct option/meta inspection or updates, use the exact option keys (`mewz_wcas_*`) and meta keys (`_mewz_wcas_multiplier`, `_mewz_wcas_exclude`, `mewz_wcas_multiplier`) in `references/settings-and-meta.md`.
+- Reference the verified option keys (`mewz_wcas_*`) and meta keys (`_mewz_wcas_multiplier`, `_mewz_wcas_exclude`, `mewz_wcas_multiplier`) in `references/settings-and-meta.md` when inspecting settings or writing custom integrations.
 - For custom PHP integrations, always verify exact hook names and parameter lists in `references/hooks.md` — never guess hook names.
 - For frontend display in templates/blocks, use `[attribute_stock id=42]`, `[attribute_stock sku="..."]`, or `[attribute_stock title="..."]`.
 

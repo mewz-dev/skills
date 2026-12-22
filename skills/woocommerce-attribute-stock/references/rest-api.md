@@ -10,7 +10,7 @@ All endpoints use standard **WooCommerce REST API Consumer Key & Consumer Secret
 
 1. Go to **WooCommerce → Settings → Advanced → REST API**.
 2. Click **Add key**, select an administrator or shop manager user, and set permissions to **Read** or **Read/Write**.
-3. Authenticate requests using HTTP Basic Auth (`-u "ck_xxx:cs_xxx"`) over HTTPS.
+3. Authenticate requests using HTTP Basic Auth (`-u "$WC_KEY:$WC_SECRET"`) over HTTPS.
 
 For general WooCommerce REST API authentication details, see the [official WooCommerce REST API documentation](https://woocommerce.github.io/woocommerce-rest-api-docs/).
 
@@ -46,12 +46,12 @@ Returns a paginated array of Attribute Stock items with `X-WP-Total` and `X-WP-T
 - `PUT /wp-json/wc/v3/attribute-stock/{id}`
 - `DELETE /wp-json/wc/v3/attribute-stock/{id}`
 - `POST /wp-json/wc/v3/attribute-stock/batch`
-Passing `?force=true` on `DELETE` permanently removes the stock item instead of moving it to Trash.
+`DELETE` moves the stock item to Trash so changes remain reversible.
 
 #### cURL
 ```bash
 curl -X PUT "https://yourstore.com/wp-json/wc/v3/attribute-stock/42" \
-  -u "ck_live_xxx:cs_live_xxx" \
+  -u "$WC_KEY:$WC_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
     "quantity": 120,
@@ -67,7 +67,7 @@ $response = wp_remote_request(
     [
         'method'  => 'PUT',
         'headers' => [
-            'Authorization' => 'Basic ' . base64_encode( 'ck_live_xxx:cs_live_xxx' ),
+            'Authorization' => 'Basic ' . base64_encode( getenv( 'WC_KEY' ) . ':' . getenv( 'WC_SECRET' ) ),
             'Content-Type'  => 'application/json',
         ],
         'body'    => wp_json_encode( [
