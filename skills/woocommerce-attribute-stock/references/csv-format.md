@@ -1,6 +1,6 @@
 # CSV Import & Export
 
-> Export Attribute Stock items to CSV for backups and rule audits, bulk-edit quantities and match rules in Excel or Google Sheets, and re-import safely without accidental data loss.
+> Export Attribute Stock to CSV for backups and audits, bulk-edit quantities and match rules in Excel or Google Sheets, and re-import safely.
 
 Attribute Stock includes built-in **CSV Export** and **CSV Import** right on the **Products → Attribute Stock** dashboard. It is the fastest way to bulk-update hundreds of stock levels, audit complex match rules in a spreadsheet, or keep offline backups before major catalog changes.
 
@@ -44,7 +44,7 @@ Exported CSV files include the following columns (header names are matched case-
 
 1. Go to **Products → Attribute Stock** and click **Import**.
 2. Choose your `.csv` file and upload it.
-3. Attribute Stock processes each row and reports how many items were **added**, **updated**, or **skipped** — logging any quantity changes in [Stock History](https://mewz.dev/docs/workflows/stock-history-analytics) (v3) under the **CSV import** source.
+3. Attribute Stock processes each row and reports how many items were **added**, **updated**, or **skipped** — logging any quantity changes in [Stock History](https://attributestock.com/docs/workflows/stock-history-analytics) (v3) under the **CSV import** source.
 
 ### How rows match existing items
 

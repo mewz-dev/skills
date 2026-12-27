@@ -1,6 +1,6 @@
 # REST API & Webhooks
 
-> Read, create, update, and batch-sync Attribute Stock items via native /wc/v3/attribute-stock endpoints, per-key /wc/v3/products ERP compatibility mode, stock history endpoints, and WooCommerce Webhooks.
+> Read, update, and batch-sync Attribute Stock via /wc/v3/attribute-stock, /wc/v3/products ERP mode, stock history endpoints, and WooCommerce Webhooks.
 
 Attribute Stock integrates directly into WooCommerce's REST API (`wc/v3`) and Webhook engine so ERPs, warehouse management systems, POS terminals, and automation workflows can read and update shared stock using standard WooCommerce credentials.
 
@@ -283,6 +283,6 @@ Each webhook delivers the full `/wc/v3/attribute-stock/{id}` JSON payload. In ad
 
 ## Related developer docs
 
-- [Hooks Reference](https://mewz.dev/docs/developers/hooks) — Browse curated PHP actions and filters for REST API customization, stock lifecycle events, matching, multipliers, and Multisite.
-- [AI Agent Skill](https://mewz.dev/docs/developers/agent-skill) — Install the official woocommerce-attribute-stock agent skill for Antigravity/Gemini, Codex/ChatGPT, Claude Code/Desktop, Grok Build, Hermes, and more.
-- [Stock History & Analytics](https://mewz.dev/docs/workflows/stock-history-analytics) — Learn about tracked event sources, Analytics charts, retention settings, and CSV history exports.
+- [Hooks Reference](https://attributestock.com/docs/developers/hooks) — Browse curated PHP actions and filters for REST API customization, stock lifecycle events, matching, multipliers, and Multisite.
+- [AI Agent Skill](https://attributestock.com/docs/developers/agent-skill) — Install the official woocommerce-attribute-stock agent skill for Antigravity/Gemini, Codex/ChatGPT, Claude Code/Desktop, Grok Build, Hermes, and more.
+- [Stock History & Analytics](https://attributestock.com/docs/workflows/stock-history-analytics) — Learn about tracked event sources, Analytics charts, retention settings, and CSV history exports.

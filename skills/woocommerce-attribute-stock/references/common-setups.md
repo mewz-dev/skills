@@ -1,8 +1,8 @@
 # Common Setups & Recipes
 
-> Five real-world Attribute Stock blueprints mirrored from demo.mewz.dev — custom printed apparel, bulk coffee and tea by weight, 3-level gift hampers, custom coaster multi-packs, and internal packaging.
+> Five real-world Attribute Stock blueprints from demo.attributestock.com — custom apparel, bulk coffee by weight, gift hampers, multi-packs, and packaging.
 
-Each recipe below mirrors a live setup running in our interactive sandbox at [demo.mewz.dev](https://demo.mewz.dev/). Use them as blueprints for your own store, or launch the demo to inspect every rule, multiplier, and component live in WordPress Admin.
+Each recipe below mirrors a live setup running in our interactive sandbox at [demo.attributestock.com](https://demo.attributestock.com/). Use them as blueprints for your own store, or launch the demo to inspect every rule, multiplier, and component live in WordPress Admin.
 
 ---
 
@@ -25,7 +25,7 @@ Each recipe below mirrors a live setup running in our interactive sandbox at [de
 - **Sunset Ladies 20** shares the exact same `Blank Shirt — Ladies 20` pool.
 - **2-Pack Bundle** shows `floor(10 / 2) = 5` packs available and deducts `2` blanks + `1` Mountain transfer + `1` Sunset transfer per pack.
 
-[Try this live in the Demo →](https://demo.mewz.dev/)
+[Try this live in the Demo →](https://demo.attributestock.com/)
 
 ---
 
@@ -52,7 +52,7 @@ Each recipe below mirrors a live setup running in our interactive sandbox at [de
 - Coffee shows `50` (`250g`), `25` (`500g`), `12` (`1kg`), and `8` (`Roaster's Trio Box`), and blocks carts whose combined weight exceeds `12.5 kg`.
 - Tea shows `55` (`100g`), `22` (`250g`), and `11` (`500g`) directly from native WooCommerce stock.
 
-[Try this live in the Demo →](https://demo.mewz.dev/)
+[Try this live in the Demo →](https://demo.attributestock.com/)
 
 ---
 
@@ -75,7 +75,7 @@ Each recipe below mirrors a live setup running in our interactive sandbox at [de
 - `Glass Candle Jar` (`6`) acts as the limiting component, automatically capping **both** the standalone candle and the hamper at `6`.
 - Ordering `1` standalone candle drops both products to `5`; ordering `1` hamper deducts all 4 raw materials atomically.
 
-[Try this live in the Demo →](https://demo.mewz.dev/)
+[Try this live in the Demo →](https://demo.attributestock.com/)
 
 ---
 
@@ -97,7 +97,7 @@ Each recipe below mirrors a live setup running in our interactive sandbox at [de
 - All 27 color combinations work from 1 variation row.
 - If a shopper selects `Coral + Coral + Sage`, **Multiplex matching** evaluates all matching rules and sums them — checking for at least `2` Coral coasters and `1` Sage coaster, and deducting `2×` Coral + `1×` Sage on checkout.
 
-[Try this live in the Demo →](https://demo.mewz.dev/)
+[Try this live in the Demo →](https://demo.attributestock.com/)
 
 ---
 
@@ -117,4 +117,4 @@ Each recipe below mirrors a live setup running in our interactive sandbox at [de
 - Selecting `Coral` vs. `Sage` on **Ceramic Mug** updates the storefront SKU and product image immediately, while `Charcoal` shows out of stock.
 - **Collector's Mug** tracks its own WooCommerce stock (`5`) and ignores all Attribute Stock rules — including the internal mailer box.
 
-[Try this live in the Demo →](https://demo.mewz.dev/)
+[Try this live in the Demo →](https://demo.attributestock.com/)

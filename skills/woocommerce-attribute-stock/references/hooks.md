@@ -1,6 +1,6 @@
 # PHP Hooks Reference
 
-> Verified actions and filters for Attribute Stock for WooCommerce (60 hooks). Full interactive reference: https://mewz.dev/docs/developers/hooks
+> Verified actions and filters for Attribute Stock for WooCommerce (60 hooks). Full interactive reference: https://attributestock.com/docs/developers/hooks
 
 ## Stock Lifecycle
 

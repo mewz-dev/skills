@@ -5,7 +5,7 @@ description: Design, audit, configure, troubleshoot, and automate WooCommerce At
 
 # WooCommerce Attribute Stock
 
-Official agent skill for **Attribute Stock for WooCommerce** (plugin slug `woocommerce-attribute-stock` for Pro, `attribute-stock-for-woocommerce` for Lite). Documentation: https://mewz.dev/docs (machine-readable index: https://mewz.dev/llms.txt).
+Official agent skill for **Attribute Stock for WooCommerce** (plugin slug `woocommerce-attribute-stock` for Pro, `attribute-stock-for-woocommerce` for Lite). Documentation: https://attributestock.com/docs (machine-readable index: https://attributestock.com/llms.txt).
 
 ## 1. Check Edition First (Lite vs. Pro)
 

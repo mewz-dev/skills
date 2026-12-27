@@ -1,6 +1,6 @@
 # Mewz Agent Skills
 
-Official open agent skills for [Mewz](https://mewz.dev) WordPress and WooCommerce plugins.
+Official open agent skills for [Mewz](https://attributestock.com) WordPress and WooCommerce plugins.
 
 ## Available Skills
 
@@ -16,18 +16,18 @@ Install with the [Agent Skills CLI](https://skills.sh/) (supports Antigravity/Ge
 npx skills add mewz-dev/skills
 ```
 
-Or install directly from `mewz.dev`:
+Or install directly from `attributestock.com`:
 
 ```bash
-npx skills add https://mewz.dev
+npx skills add https://attributestock.com
 ```
 
 ## Non-CLI / Web Chat Usage
 
-- **Download ZIP** (for Claude Desktop / Cowork / manual upload): [woocommerce-attribute-stock.zip](https://mewz.dev/docs/skills/woocommerce-attribute-stock.zip)
-- **Direct `SKILL.md`**: [https://mewz.dev/.well-known/skills/woocommerce-attribute-stock/SKILL.md](https://mewz.dev/.well-known/skills/woocommerce-attribute-stock/SKILL.md)
-- **Docs & Starter Prompt**: [https://mewz.dev/docs/developers/agent-skill](https://mewz.dev/docs/developers/agent-skill)
-- **Machine-Readable Docs Index**: [https://mewz.dev/llms.txt](https://mewz.dev/llms.txt)
+- **Download ZIP** (for Claude Desktop / Cowork / manual upload): [woocommerce-attribute-stock.zip](https://attributestock.com/docs/skills/woocommerce-attribute-stock.zip)
+- **Direct `SKILL.md`**: [https://attributestock.com/.well-known/skills/woocommerce-attribute-stock/SKILL.md](https://attributestock.com/.well-known/skills/woocommerce-attribute-stock/SKILL.md)
+- **Docs & Starter Prompt**: [https://attributestock.com/docs/developers/agent-skill](https://attributestock.com/docs/developers/agent-skill)
+- **Machine-Readable Docs Index**: [https://attributestock.com/llms.txt](https://attributestock.com/llms.txt)
 
 ## License
 
