@@ -80,6 +80,8 @@ When Products REST API Compatibility Mode is enabled on a WooCommerce REST API k
 | Stock History & WooCommerce Analytics (v3) | Yes | Yes |
 | CSV Import & Export | Yes | Yes |
 | Native `/wc/v3/attribute-stock` REST API & Webhooks | Yes | Yes |
+| WP-CLI (`wp attribute-stock`) core commands (`list`, `get`, `create`, `update`, `adjust`, `delete`, `match`, `history`, `export`, `import`, `status`) | Yes | Yes |
+| WP-CLI Pro commands (`holds`, `sync`) & Pro item flags (`--internal`, `--backorders`, `--product-sku`, `--product-image`) | No | Yes |
 | Frontend storefront availability & oversell prevention | No | Yes |
 | Shared cart validation (Classic + Blocks) & pending checkout holds | No | Yes |
 | Product/variation multipliers & decimal native product stock | No | Yes |

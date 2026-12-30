@@ -1,6 +1,6 @@
 ---
 name: woocommerce-attribute-stock
-description: Design, audit, configure, troubleshoot, and automate WooCommerce Attribute Stock setups (shared stock pools, match rules, stock multipliers, components/bundles, "Any" variations, REST API, CSV import/export, and PHP hooks). Use whenever working on a WordPress/WooCommerce store that uses Attribute Stock for WooCommerce (Lite or Pro) or asks to set up shared/attribute-level inventory.
+description: Design, audit, configure, troubleshoot, and automate WooCommerce Attribute Stock setups (shared stock pools, match rules, stock multipliers, components/bundles, "Any" variations, WP-CLI wp attribute-stock commands, REST API, CSV import/export, and PHP hooks). Use whenever working on a WordPress/WooCommerce store that uses Attribute Stock for WooCommerce (Lite or Pro) or asks to set up shared/attribute-level inventory.
 ---
 
 # WooCommerce Attribute Stock
@@ -11,8 +11,8 @@ Official agent skill for **Attribute Stock for WooCommerce** (plugin slug `wooco
 
 Before proposing or applying changes, verify which edition is installed:
 
-- **Attribute Stock Lite (free):** Includes admin dashboard, match rules & filters, order deduction/restoration, nested components (internal tracking), attribute/term multipliers, Stock History & Analytics, CSV import/export, and native `/wp-json/wc/v3/attribute-stock` REST API & webhooks. **Does NOT limit storefront availability or prevent overselling.**
-- **Attribute Stock Pro (paid):** Adds real-time storefront stock syncing, shared cart validation (Classic + Blocks), pending checkout stock holds, product/variation multipliers & decimal product stock, `"Any"` variation expansion & greyed-out/hidden options, per-item & global backorders, dynamic Product SKU/Image inheritance, catalog visibility syncing, `/wc/v3/products` ERP compatibility mode, Multisite shared stock pools, Global Settings, and multilingual/waitlist integrations.
+- **Attribute Stock Lite (free):** Includes admin dashboard, match rules & filters, order deduction/restoration, nested components (internal tracking), attribute/term multipliers, Stock History & Analytics, CSV import/export, native `/wp-json/wc/v3/attribute-stock` REST API & webhooks, and core `wp attribute-stock` WP-CLI commands (`list`, `get`, `create`, `update`, `adjust`, `delete`, `match`, `history`, `export`, `import`, `status`). **Does NOT limit storefront availability or prevent overselling.**
+- **Attribute Stock Pro (paid):** Adds real-time storefront stock syncing, shared cart validation (Classic + Blocks), pending checkout stock holds, product/variation multipliers & decimal product stock, `"Any"` variation expansion & greyed-out/hidden options, per-item & global backorders, dynamic Product SKU/Image inheritance, catalog visibility syncing, `/wc/v3/products` ERP compatibility mode, Multisite shared stock pools, Global Settings, multilingual/waitlist integrations, and Pro WP-CLI commands (`holds`, `sync`) + Pro item flags (`--backorders`, `--internal`, `--product-sku`, `--product-image`).
 
 Do not configure Pro-only features (such as storefront stock enforcement, product multipliers, per-item backorders, `internal`, `product_sku`, `product_image`, or `/wc/v3/products` compatibility mode) and expect them to work on Lite.
 
@@ -57,11 +57,11 @@ Strict resolution order:
 
 Whenever connecting to or mutating a live WooCommerce store:
 
-1. **Read before write:** Always fetch existing products, global attributes/terms, and `/wp-json/wc/v3/attribute-stock` items first before designing or modifying anything.
-2. **Confirm before mutating:** Present a concise plan listing exact stock items to create/update, match rules, multipliers, components, affected products, and any WooCommerce product stock changes needed — and wait for explicit user approval before running `POST`, `PUT`, `DELETE`, or `batch`.
-3. **Keep deletions reversible:** Prefer disabling (`"enabled": false`) or moving items to Trash so every change can be undone.
+1. **Read before write:** Always fetch existing products, global attributes/terms, and Attribute Stock items first (via `wp attribute-stock status`/`list`/`match` or `GET /wp-json/wc/v3/attribute-stock`) before designing or modifying anything.
+2. **Confirm before mutating:** Present a concise plan listing exact stock items to create/update, match rules, multipliers, components, affected products, and any WooCommerce product stock changes needed — and wait for explicit user approval before running write commands (`create`, `update`, `adjust`, `delete`, `import`) or REST `POST`, `PUT`, `DELETE`, `batch`. Use `--dry-run` before CSV imports.
+3. **Keep deletions reversible:** Prefer disabling (`"enabled": false` / `--enabled=false`) or moving items to Trash so every change can be undone.
 4. **Prevent accidental catalog outages:** Never create an enabled `quantity: 0` stock item with an unfiltered broad rule (e.g. attribute with empty terms `[]`) unless explicitly intended.
-5. **Protect credentials:** Never hardcode WooCommerce Consumer Keys/Secrets (`ck_...` / `cs_...`) into files or ask the user to paste raw secrets into chat. Reference credentials strictly via environment variables (`$WC_URL`, `$WC_KEY`, `$WC_SECRET`), or use the CSV workflow when API credentials are not configured. Recommend testing big restructures on staging or taking a CSV export backup first.
+5. **Protect credentials:** Never hardcode WooCommerce Consumer Keys/Secrets (`ck_...` / `cs_...`) into files or ask the user to paste raw secrets into chat. Reference credentials strictly via environment variables (`$WC_URL`, `$WC_KEY`, `$WC_SECRET`), or use WP-CLI (when shell access is available) or the CSV workflow when API credentials are not configured. Recommend testing big restructures on staging or taking a CSV export backup first.
 
 ## 4. Setup Decision Tree
 
@@ -96,7 +96,21 @@ When the user prefers spreadsheet import or doesn't want to grant REST API keys:
 - Only include columns being updated (omitted columns and blank cells are untouched; use `[]` or `()` to explicitly clear a field).
 - Use `add_quantity` for relative restock adjustments (e.g. `+25`).
 
-### C. WordPress / WP-CLI / PHP Customization
+### C. WP-CLI Workflow (`wp attribute-stock` — Preferred When Shell Access Is Available)
+When working directly on a WordPress host or local dev environment, prefer `wp attribute-stock` over raw `wp post`/`wp eval` or creating REST API keys (full command & flag reference in `references/wp-cli.md`):
+1. **Inspect edition, settings & current inventory first:**
+   - `wp attribute-stock status --format=json`
+   - `wp attribute-stock list --format=json`
+   - `wp attribute-stock match <product-id-or-sku> [--attr="color=black,size=large"] [--qty=3] [--variations]`
+2. **Create, update & adjust cleanly** (accepts either REST JSON or CSV DSL for `--match-rules`, `--filters`, `--components`; logs `cli` Stock History automatically):
+   - `wp attribute-stock create --title="..." --sku=... --quantity=50 --match-rules="color: black, size: large" --porcelain`
+   - `wp attribute-stock adjust <id-or-sku> --delta=-2.5 --note="Reason"` (use `--delta=-...` or `-- -2.5` for negative values)
+   - `wp attribute-stock export backup.csv` / `wp attribute-stock import updates.csv --dry-run`
+3. **Audit & Pro operations:**
+   - `wp attribute-stock history [<id-or-sku>] [--source=order_reduce,cli] [--object-type=order --object-id=123]`
+   - Pro only: `wp attribute-stock holds list`, `wp attribute-stock holds release <order-id>`, `wp attribute-stock holds prune`, `wp attribute-stock sync --all|--stock=<ids>|--products=<ids>`
+
+### D. WordPress Options, Meta & PHP Customization
 - Reference the verified option keys (`mewz_wcas_*`) and meta keys (`_mewz_wcas_multiplier`, `_mewz_wcas_exclude`, `mewz_wcas_multiplier`) in `references/settings-and-meta.md` when inspecting settings or writing custom integrations.
 - For custom PHP integrations, always verify exact hook names and parameter lists in `references/hooks.md` — never guess hook names.
 - For frontend display in templates/blocks, use `[attribute_stock id=42]`, `[attribute_stock sku="..."]`, or `[attribute_stock title="..."]`.
@@ -112,6 +126,7 @@ When the user prefers spreadsheet import or doesn't want to grant REST API keys:
 ## References
 
 Load these on demand as needed:
+- `references/wp-cli.md` — Full `wp attribute-stock` WP-CLI reference (Lite & Pro commands, flags, DSL/JSON syntax, `match` diagnostics, `holds`, and `sync`).
 - `references/rest-api.md` — Full `/wc/v3/attribute-stock` endpoints, exact `match_rules`/`components`/`filters` JSON schemas, `/wc/v3/products` ERP mode, history endpoints, and webhooks.
 - `references/csv-format.md` — CSV columns, human-readable & JSON rule/filter/component DSL, partial updates, and `add_quantity`.
 - `references/common-setups.md` — Five worked production blueprints (custom tees, bulk coffee/tea, 3-level gift hampers, multiplex coasters, internal packaging).

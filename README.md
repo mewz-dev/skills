@@ -6,7 +6,7 @@ Official open agent skills for [Mewz](https://attributestock.com) WordPress and 
 
 ### `woocommerce-attribute-stock`
 
-Design, audit, configure, troubleshoot, and automate **Attribute Stock for WooCommerce** setups — including shared stock pools, AND/OR match rules, stock multipliers, nested component trees, `"Any"` variations, `/wc/v3/attribute-stock` REST API schemas, CSV import/export, WordPress options/meta keys, and all 60 PHP hooks.
+Design, audit, configure, troubleshoot, and automate **Attribute Stock for WooCommerce** setups — including shared stock pools, AND/OR match rules, stock multipliers, nested component trees, `"Any"` variations, `wp attribute-stock` WP-CLI commands, `/wc/v3/attribute-stock` REST API schemas, CSV import/export, WordPress options/meta keys, and all 60 PHP hooks.
 
 ## Installation
 

@@ -117,6 +117,8 @@ $response = wp_remote_request(
 
 ### Stock item schema
 
+Sending `OPTIONS /wp-json/wc/v3/attribute-stock` returns the live JSON Schema for stock items — including inline field descriptions for `match_rules`, `components`, and `filters` plus direct links to this reference and `/llms.txt` so API clients and AI agents can discover nested formats automatically.
+
 | Property | Type | Access | Description |
 | --- | --- | --- | --- |
 | `id` | `integer` | `readonly` | Unique Attribute Stock post ID. |
@@ -283,6 +285,7 @@ Each webhook delivers the full `/wc/v3/attribute-stock/{id}` JSON payload. In ad
 
 ## Related developer docs
 
+- [WP-CLI Commands](https://attributestock.com/docs/developers/wp-cli) — Manage shared stock, test match rules, inspect holds, import/export CSVs, and sync visibility directly from the command line.
 - [Hooks Reference](https://attributestock.com/docs/developers/hooks) — Browse curated PHP actions and filters for REST API customization, stock lifecycle events, matching, multipliers, and Multisite.
 - [AI Agent Skill](https://attributestock.com/docs/developers/agent-skill) — Install the official woocommerce-attribute-stock agent skill for Antigravity/Gemini, Codex/ChatGPT, Claude Code/Desktop, Grok Build, Hermes, and more.
 - [Stock History & Analytics](https://attributestock.com/docs/workflows/stock-history-analytics) — Learn about tracked event sources, Analytics charts, retention settings, and CSV history exports.
